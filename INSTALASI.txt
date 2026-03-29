@@ -1,0 +1,136 @@
+================================================================
+  WARGAKU — Sistem Administrasi Perumahan Modern
+================================================================
+
+DESKRIPSI SINGKAT
+-----------------
+WargaKu adalah aplikasi web manajemen administrasi perumahan
+berbasis Laravel 13 + Inertia.js (React 19). Sistem ini memiliki
+dua peran utama: Admin (pengurus RT) dan Warga (penghuni).
+
+Fitur utama:
+  - Manajemen data penghuni & rumah (CRUD + penempatan otomatis)
+  - Generasi tagihan iuran bulanan (satpam & kebersihan)
+  - Pencatatan pembayaran dengan alokasi ke tagihan
+  - Manajemen pengeluaran kas RT
+  - Laporan keuangan dengan grafik (pemasukan, pengeluaran, saldo)
+  - Dashboard statistik real-time
+  - Portal warga (tagihan, riwayat bayar, profil)
+  - Landing page publik
+
+TECH STACK
+----------
+  Backend  : Laravel 13, PHP 8.3
+  Frontend : React 19, Inertia.js v3, Tailwind CSS v4
+  Database : MySQL
+  Build    : Vite 8
+
+
+================================================================
+  LANGKAH INSTALASI
+================================================================
+
+PRASYARAT
+---------
+  - PHP >= 8.3
+  - Composer
+  - Node.js >= 18 + NPM
+  - MySQL (disarankan via Laragon / XAMPP)
+  - Git (opsional)
+
+----------------------------------------------------------------
+
+LANGKAH 1 — Salin / Clone Proyek
+  Letakkan folder proyek di direktori yang diinginkan.
+  Contoh: C:\laragon\www\wargaku
+
+----------------------------------------------------------------
+
+LANGKAH 2 — Install Dependensi PHP
+  Buka terminal di root folder proyek, lalu jalankan:
+
+    composer install
+
+----------------------------------------------------------------
+
+LANGKAH 3 — Install Dependensi Node.js
+
+    npm install
+
+----------------------------------------------------------------
+
+LANGKAH 4 — Konfigurasi Environment
+  Salin file .env.example menjadi .env:
+
+    copy .env.example .env          (Windows)
+    cp .env.example .env            (Linux/Mac)
+
+  Lalu edit file .env, sesuaikan bagian database:
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=wargaku
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+  Buat database baru bernama "wargaku" di MySQL terlebih dahulu.
+
+----------------------------------------------------------------
+
+LANGKAH 5 — Generate Application Key
+
+    php artisan key:generate
+
+----------------------------------------------------------------
+
+LANGKAH 6 — Migrasi & Seed Database
+
+    php artisan migrate --seed
+
+  Perintah ini akan membuat semua tabel dan mengisi data awal
+  (user admin, data penghuni, rumah, tagihan, dll).
+
+----------------------------------------------------------------
+
+LANGKAH 7 — Buat Symlink Storage (untuk upload foto)
+
+    php artisan storage:link
+
+----------------------------------------------------------------
+
+LANGKAH 8 — Build Assets Frontend
+
+  Untuk development (dengan hot-reload):
+    npm run dev
+
+  Untuk production:
+    npm run build
+
+----------------------------------------------------------------
+
+LANGKAH 9 — Jalankan Server
+
+    php artisan serve
+
+  Aplikasi dapat diakses di: http://127.0.0.1:8000
+
+================================================================
+
+AKUN LOGIN (BAWAAN SEEDER)
+--------------------------
+  Admin   : admin@wargaku.com    | password: password
+  Warga   : budi.santoso@mail.com | password: password
+
+================================================================
+
+CATATAN TAMBAHAN
+----------------
+  - Pastikan MySQL sudah berjalan sebelum migrate.
+  - Jika menggunakan Laragon, database root biasanya tanpa password.
+  - Untuk menjalankan secara bersamaan (dev), buka 2 terminal:
+      Terminal 1: php artisan serve
+      Terminal 2: npm run dev
+  - File upload (KTP, bukti bayar) tersimpan di storage/app/public/
+
+================================================================
